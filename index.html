@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pl"><head>
+<meta charset="utf-8">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#f7e8ec"><meta name="apple-mobile-web-app-title" content="Zeszyt"><link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADaUlEQVR4Xu3dLXIUURiF4Rsq+2AHCBwWWAArQGBxLASHRbACFgBYHIId4CLisYipoqYSZnIP0z9f334ey2SS7j55J+mqMFe/b24b/Msjp4VTjAPjIKccKAc55UA5yCkHykFOOVAOcsqBcpBTDpSDnHKgHOSUA+UgpxwoB7nr/EO27cObd5ccwNuP7y/58G252s+fJlw4i2M7mchefuaYcBmtTfxsZe1iHNMu42CO56xm/HHMdxXne+Yixh8H/23wccz9zT33869r8HFwCePgJOPAOMgpB8pBTjlQDnLKgXKQUw6Ug5xyoBzklAPlIKccKAc55UA5yCkHykFOOVAOcsqBcpBTDpSDnHKgHOSUA+UgpxwoBznl4KQx/5PaF89fLn/Nv377svwnndVo41hlFsdGmoiXFfbxA+nq2WitxNcwFeVgH+VgWsqBcpBTDpSD3FDlqHADqsLXMJWhxsG0Rrt9frDK3bCRmnEw5jiYxMbeV/bnp8+THPaKnrx+teJnj2yjHANs4r76K6k+jiFncazyREr/tjL8MlorfYx1x7GHZRyUPdKi4yh7vmZS83grjqPmmZpbwaMuN46C52gx1Y691m8r0dl5/Ozp8WX79f3HYldxVnV+fyk0jv5l3JnFeBMpso9yLysPOrOM1h74VyJVxtGZjfPLOOh5THGdZ2NuVcbRo/+q9z+SM7Y0DhZWYhw9FU1jkD6+mp5zMrcS46Am4+Ak48A4yCkHykFOOVAOcsqBcpBTDpSDnHKgHOSUA+UgpxwoBznlQDnIKQfKQU45UA5yyoFykFMOlIOccqAc5JQD5SCnHCgHOeVAOcgpB8pBTjlQDnLKgXKQUw6Ug5xyoBzklAPlIKccKAc55UA5yG2mHOm7kaeP577NjIPllRhH51u398eg/5FldZ6TWZUYR7+eq97zGHpsbBytPXDtLWNCV79vbid8ukuk78F85z2nR5pFhdeU1tr1JZdzXSOtoaZCLytFvl1WV+c8FBpHa4XOy1rqLKO1YuPY+T5KLaPiOHa7j2rLKDqOHe6j4DLqjmNX+6i5jNLj2Mk+yi6jtUo3wc5I749tQuVZHBS6Q9pjgJXU38RfGxsHS6p1E4xSjIOTjAPjIKccKAc55UA5yCkHykFOOVAOcsqBcpBTDpSDnHKgHOT+ABBYr/GwjQxgAAAAAElFTkSuQmCC">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zeszyt Ilony</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;800&display=swap">
+<style>
+/* VOICE: warm, girly, tidy — a salon appointment book, not an accounting tool
+   IDEA: a pink salon booking card with a polish bottle stamp
+   PICTURE: the visit form itself, big service chips you tap like a price list
+   COLOUR and TYPE: blush ground, hot pink lead, berry for money; Young Serif titles + Figtree
+   LAYOUT: one phone column, bottom tab bar for the thumb */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbf6f7,#1a1214);--sheet:light-dark(#ffffff,#241a1d);--ink:light-dark(#3a2a30,#f3e6ea);
+  --muted:light-dark(#8c6b78,#c9a9b5);--line:light-dark(#efdde3,#3d2830);--pink:light-dark(#c98a9c,#d49aab);
+  --pinkSoft:light-dark(#f7e8ec,#3a2229);--berry:light-dark(#8c4a5e,#e8bfcb);--ok:light-dark(#1e7a4f,#7fdcab);
+  --red:light-dark(#c42a3c,#ff8a98);--onPink:light-dark(#fff,#241a1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Figtree",system-ui,sans-serif;overflow-x:clip;
+  background-image:none}
+.wrap{max-width:620px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 120px max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:16px}
+header{display:flex;align-items:center;gap:12px}
+header svg{flex:none;width:46px;height:56px}
+h1{font:400 clamp(30px,8vw,40px)/1.05 "Young Serif",Georgia,serif;margin:0;color:var(--berry)}
+h2{font:400 22px/1.15 "Young Serif",Georgia,serif;margin:0}
+.muted{color:var(--muted)}.small{font-size:14px}
+#status{font-size:14px;color:var(--muted);min-height:1.2em}#status.err{color:var(--red)}
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 18px -12px color-mix(in srgb,var(--pink) 45%,transparent)}
+.hero{background:var(--pinkSoft);color:var(--ink);border:1px solid var(--line)}
+.hero .muted{color:var(--muted)}.hero .big{color:var(--berry)}
+.big{font:800 clamp(34px,10vw,46px)/1 "Figtree",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.grid3 b{display:block;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.meter{height:12px;border-radius:6px;background:var(--sheet);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--pink);border-radius:6px}
+.meter.p{background:var(--pinkSoft)}.meter.p i{background:var(--pink)}
+.flag{font-weight:600;font-size:14px;padding:8px 10px;border-radius:10px;background:var(--pinkSoft);color:var(--berry)}
+form{display:flex;flex-direction:column;gap:12px;margin:0}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--muted)}
+input,select{font:16px "Figtree",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px;width:100%}
+input:focus,select:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--pink) 55%,transparent);outline-offset:1px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 130px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 15px "Figtree",sans-serif;border:1.5px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:999px;padding:9px 14px;min-height:44px;cursor:pointer}
+.chip small{color:var(--muted);font-weight:400;margin-left:4px}
+.chip[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:var(--onPink)}.chip[aria-pressed=true] small{color:#fff}
+.btn{font:700 16px "Figtree",sans-serif;border:0;border-radius:14px;padding:12px 18px;min-height:48px;cursor:pointer;background:var(--pinkSoft);color:var(--berry)}
+.btn.main{background:var(--berry);color:var(--sheet);width:100%;font-size:17px}
+.btn.sm{min-height:40px;padding:8px 12px;font-size:14px}.btn.ghost{background:transparent;border:1.5px solid var(--line)}
+.btn.danger{color:var(--red)}
+.list{display:flex;flex-direction:column}
+.it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;padding:12px 2px;border-top:1px solid var(--line);align-items:baseline;cursor:pointer}
+.it:first-child{border-top:0}
+.it .d{font-size:14px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.it .n{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it .k{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.it .s{grid-column:2/4;font-size:14px;color:var(--muted)}
+.it .acts{grid-column:1/4;display:flex;gap:8px;flex-wrap:wrap;padding-top:8px}
+.pill{font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--pinkSoft);color:var(--berry);margin-left:6px;white-space:nowrap}
+.empty{color:var(--muted);padding:10px 0}
+.mnav{display:flex;align-items:center;gap:8px}.mnav h2{flex:1;text-align:center}
+.mnav button{width:44px;flex:none}
+.svc{display:grid;grid-template-columns:minmax(0,1fr) 92px 44px;gap:8px;align-items:center}
+.svc button{min-height:44px}
+.toggle{flex-direction:row;align-items:center;gap:10px;color:var(--ink);font-weight:400;font-size:16px}
+.toggle input{width:24px;min-height:24px;accent-color:var(--pink)}
+.bar{display:flex;align-items:center;gap:8px;font-size:14px}.bar span{width:72px;flex:none}.bar .meter{flex:1}.bar b{width:84px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--sheet);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-bottom))}
+nav button{flex:1;font:700 14px "Figtree",sans-serif;border:0;background:none;color:var(--muted);padding:10px 4px;min-height:52px;border-radius:12px;cursor:pointer}
+nav button[aria-selected=true]{color:var(--berry);background:var(--pinkSoft)}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 14px;display:flex;gap:12px;align-items:center;font-weight:600;max-width:92vw;z-index:5}
+#toast button{background:none;border:0;color:var(--pink);font:800 15px "Figtree",sans-serif;cursor:pointer;min-height:36px}
+@media (prefers-reduced-motion:no-preference){#toast{animation:up .25s ease-out}@keyframes up{from{opacity:0;transform:translate(-50%,10px)}}}
+</style></head><body>
+<div class="wrap">
+  <header>
+    <svg viewBox="0 0 46 56" aria-hidden="true"><rect x="16" y="2" width="14" height="20" rx="4" fill="var(--berry)"/><rect x="14" y="19" width="18" height="5" rx="2" fill="var(--ink)" opacity=".85"/><path d="M8 30q0-6 6-6h18q6 0 6 6v18q0 6-6 6H14q-6 0-6-6z" fill="var(--pink)"/><path d="M13 31q0-3 3-3h3v22h-3q-3 0-3-3z" fill="#fff" opacity=".45"/></svg>
+    <div><h1>Zeszyt Ilony</h1><div id="status"></div></div>
+  </header>
+
+  <section id="v-dzis" class="view" style="display:flex;flex-direction:column;gap:16px">
+    <div class="sheet hero">
+      <div class="muted small" id="mLabel">Ten miesiąc</div>
+      <div class="big" id="mSum">0 zł</div>
+      <div class="grid3">
+        <div><span class="muted small">na rękę</span><b id="mNet">0 zł</b></div>
+        <div><span class="muted small">wizyty</span><b id="mCnt">0</b></div>
+        <div><span class="muted small">napiwki</span><b id="mTip">0 zł</b></div>
+      </div>
+      <div class="small" id="todayLine"></div>
+      <div id="limitBox" hidden><div class="small" id="limitTxt" style="margin-bottom:6px"></div><div class="meter"><i id="limitBar" style="width:0"></i></div></div>
+    </div>
+    <div class="flag" id="limitFlag" hidden></div>
+    <button class="flag" id="bkFlag" hidden style="border:0;text-align:left;font:inherit;font-weight:600;cursor:pointer">Dawno nie było kopii zapasowej. Stuknij, żeby ją zrobić.</button>
+
+    <div class="sheet">
+      <h2 id="formTitle">Nowa wizyta</h2>
+      <form id="vForm" autocomplete="off">
+        <label>Klientka<input id="fName" list="clients" placeholder="np. Kasia Nowak" required></label>
+        <datalist id="clients"></datalist>
+        <div><div class="small muted" style="font-weight:600;margin-bottom:6px">Usługi (stuknij, można kilka)</div><div class="chips" id="svcChips"></div></div>
+        <div class="row">
+          <label>Cena (zł)<input id="fPrice" type="number" inputmode="decimal" min="0" step="1" required></label>
+          <label>Napiwek (zł)<input id="fTip" type="number" inputmode="decimal" min="0" step="1" placeholder="0"></label>
+        </div>
+        <div><div class="small muted" style="font-weight:600;margin-bottom:6px">Płatność</div><div class="chips" id="payChips"></div></div>
+        <div class="row">
+          <label>Data<input id="fDate" type="date" required></label>
+          <label>Godzina<input id="fTime" type="time"></label>
+        </div>
+        <label>Notatka<input id="fNote" placeholder="np. kolor, wzorek, co poprawić"></label>
+        <button class="btn main" type="submit" id="fSave">Zapisz wizytę</button>
+        <button class="btn ghost" type="button" id="fCancel" hidden>Anuluj edycję</button>
+      </form>
+    </div>
+
+    <div class="sheet"><h2>Dzisiaj</h2><div class="list" id="todayList"></div></div>
+  </section>
+
+  <section id="v-wizyty" class="view" hidden style="flex-direction:column;gap:16px">
+    <div class="sheet">
+      <div class="mnav"><button class="btn sm ghost" id="mPrev" aria-label="Poprzedni miesiąc">‹</button><h2 id="mTitle"></h2><button class="btn sm ghost" id="mNext" aria-label="Następny miesiąc">›</button></div>
+      <div class="grid3">
+        <div><span class="muted small">przychód</span><b id="wSum">0 zł</b></div>
+        <div><span class="muted small">koszty</span><b id="wCost">0 zł</b></div>
+        <div><span class="muted small">na rękę</span><b id="wNet">0 zł</b></div>
+      </div>
+      <div id="payBars" style="display:flex;flex-direction:column;gap:6px"></div>
+      <div class="small" id="topClients"></div>
+      <input id="q" type="search" placeholder="Szukaj klientki lub usługi">
+    </div>
+    <div class="sheet"><div class="list" id="visitList"></div></div>
+  </section>
+
+  <section id="v-koszty" class="view" hidden style="flex-direction:column;gap:16px">
+    <div class="sheet">
+      <h2>Dodaj koszt</h2>
+      <form id="cForm" autocomplete="off">
+        <label>Na co<input id="cName" placeholder="np. lakiery, waciki, frezy" required></label>
+        <div class="chips" id="catChips"></div>
+        <div class="row">
+          <label>Kwota (zł)<input id="cAmt" type="number" inputmode="decimal" min="0" step="0.01" required></label>
+          <label>Data<input id="cDate" type="date" required></label>
+        </div>
+        <button class="btn main" type="submit">Zapisz koszt</button>
+      </form>
+    </div>
+    <div class="sheet"><h2 id="cTitle">Koszty</h2><div class="list" id="costList"></div></div>
+  </section>
+
+  <section id="v-cennik" class="view" hidden style="flex-direction:column;gap:16px">
+    <div class="sheet">
+      <h2>Cennik</h2>
+      <div class="small muted">Ceny podpowiadają się przy wizycie. Zmiana ceny nie rusza starych wizyt.</div>
+      <div id="svcList" style="display:flex;flex-direction:column;gap:8px"></div>
+      <form id="sForm" class="svc" autocomplete="off">
+        <input id="sName" placeholder="Nowa usługa" required aria-label="Nazwa usługi">
+        <input id="sPrice" type="number" inputmode="decimal" min="0" placeholder="zł" required aria-label="Cena">
+        <button class="btn sm" type="submit" aria-label="Dodaj usługę">+</button>
+      </form>
+    </div>
+    <div class="sheet">
+      <h2>Ustawienia</h2>
+      <label class="toggle"><input type="checkbox" id="limitOn">Pokazuj limit działalności nierejestrowanej</label>
+      <label>Limit na kwartał (zł)<input id="limitVal" type="number" inputmode="decimal" min="0" step="0.01"></label>
+      <div class="small muted">Na 2026 r. to 10 813,50 zł na kwartał. Liczą się wszystkie wpływy, łącznie z napiwkami.</div>
+    </div>
+    <div class="sheet">
+      <h2>Kopia zapasowa</h2>
+      <div class="small muted">Wszystko zapisuje się tylko w tym telefonie. Raz na tydzień–dwa zrób kopię i wyślij ją sobie na maila. Gdy zmienisz telefon, wczytasz ją z powrotem.</div>
+      <div class="small" id="bkInfo"></div>
+      <div class="row"><button class="btn" type="button" id="bkSave">Zrób kopię</button>
+      <label class="btn ghost" style="flex-direction:row;justify-content:center;align-items:center;color:var(--berry);font-size:16px">Wczytaj kopię<input type="file" id="bkFile" accept=".json,application/json" hidden></label></div>
+    </div>
+  </section>
+</div>
+
+<nav role="tablist">
+  <button role="tab" data-v="dzis" aria-selected="true">Dziś</button>
+  <button role="tab" data-v="wizyty" aria-selected="false">Wizyty</button>
+  <button role="tab" data-v="koszty" aria-selected="false">Koszty</button>
+  <button role="tab" data-v="cennik" aria-selected="false">Cennik</button>
+</nav>
+<div id="toast" hidden></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const PAY=[["gotowka","Gotówka"],["blik","BLIK"],["karta","Karta"],["przelew","Przelew"]];
+const CATS=["Materiały","Lakiery","Narzędzia","Lokal","Inne"];
+const MON=["styczeń","luty","marzec","kwiecień","maj","czerwiec","lipiec","sierpień","wrzesień","październik","listopad","grudzień"];
+const S={wizyty:[],koszty:[],uslugi:[],ustawienia:[]};
+let db=null,editId=null,pay="gotowka",cat="Materiały",picked=[],openId=null,delId=null,q="";
+const now0=new Date();let vy=now0.getFullYear(),vm=now0.getMonth();
+const zl=new Intl.NumberFormat("pl-PL",{style:"currency",currency:"PLN",maximumFractionDigits:2});
+const fmt=n=>zl.format(+n||0);
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const sd=s=>{const[y,m,d]=(s||"").split("-");return d?`${+d}.${m}`:"?"};
+const qOf=s=>Math.floor((+s.slice(5,7)-1)/3)+1;
+const norm=s=>(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ł/g,"l");
+const tot=v=>(+v.cena||0)+(+v.napiwek||0);
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const payName=k=>(PAY.find(p=>p[0]===k)||[0,k])[1];
+const settings=()=>S.ustawienia.find(x=>x.id==="main")||{};
+function el(tag,attrs,...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs||{})){if(v==null||v===false)continue;if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(k==="class")e.className=v;else e.setAttribute(k,v)}for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
+function status(t,err){$("status").textContent=t;$("status").classList.toggle("err",!!err)}
+let tt=null;
+function toast(msg,undo){const t=$("toast");t.replaceChildren(el("span",null,msg),undo&&el("button",{onclick:()=>{t.hidden=true;undo()}},"Cofnij"));t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,5000)}
+async function write(fn,ok,undo){
+  if(!db){status("Brak połączenia z zapisem.",true);return false}
+  try{await fn();if(ok)toast(ok,undo);return true}catch(e){status("Nie udało się zapisać. Spróbuj jeszcze raz.",true);return false}
+}
+
+/* ---------- form chips ---------- */
+function renderSvcChips(){
+  const box=$("svcChips");box.replaceChildren();
+  const svcs=[...S.uslugi].sort((a,b)=>(a.kolejnosc??99)-(b.kolejnosc??99)||(a.nazwa||"").localeCompare(b.nazwa||""));
+  if(!svcs.length){box.append(el("span",{class:"muted small"},"Dodaj usługi w zakładce Cennik."));return}
+  for(const s of svcs){const on=picked.includes(s.nazwa);
+    box.append(el("button",{type:"button",class:"chip","aria-pressed":on?"true":"false",onclick:()=>{
+      picked=on?picked.filter(n=>n!==s.nazwa):[...picked,s.nazwa];
+      $("fPrice").value=sum(picked,n=>+(S.uslugi.find(u=>u.nazwa===n)||{}).cena||0)||"";renderSvcChips()}},s.nazwa,el("small",null,fmt(s.cena))))}
+}
+function renderPay(){const box=$("payChips");box.replaceChildren(...PAY.map(([k,n])=>el("button",{type:"button",class:"chip","aria-pressed":pay===k?"true":"false",onclick:()=>{pay=k;renderPay()}},n)))}
+function renderCats(){const box=$("catChips");box.replaceChildren(...CATS.map(c=>el("button",{type:"button",class:"chip","aria-pressed":cat===c?"true":"false",onclick:()=>{cat=c;renderCats()}},c)))}
+
+/* ---------- summaries ---------- */
+function renderHero(){
+  const n=new Date(),ym=iso(n).slice(0,7),today=iso(n);
+  const V=S.wizyty.filter(v=>(v.data||"").startsWith(ym)),C=S.koszty.filter(c=>(c.data||"").startsWith(ym));
+  const inc=sum(V,tot),cost=sum(C,c=>+c.kwota||0);
+  $("mLabel").textContent=`${MON[n.getMonth()][0].toUpperCase()+MON[n.getMonth()].slice(1)} · przychód`;
+  $("mSum").textContent=fmt(inc);$("mNet").textContent=fmt(inc-cost);$("mCnt").textContent=V.length;$("mTip").textContent=fmt(sum(V,v=>+v.napiwek||0));
+  const T=S.wizyty.filter(v=>v.data===today);
+  $("todayLine").textContent=T.length?`Dziś: ${T.length} ${T.length===1?"wizyta":T.length<5?"wizyty":"wizyt"}, ${fmt(sum(T,tot))}`:"Dziś jeszcze nic nie wpisane.";
+  const st=settings(),on=st.limitOn!==false,L=+st.limit||10813.5;
+  $("limitBox").hidden=!on;$("limitFlag").hidden=true;
+  if(on){const y=n.getFullYear(),qq=qOf(today);
+    const used=sum(S.wizyty.filter(v=>v.data&&+v.data.slice(0,4)===y&&qOf(v.data)===qq),tot),pct=used/L;
+    $("limitTxt").textContent=`Limit, ${qq} kwartał: ${fmt(used)} z ${fmt(L)} (zostało ${fmt(Math.max(0,L-used))})`;
+    $("limitBar").style.width=Math.min(100,pct*100)+"%";
+    if(pct>=1){$("limitFlag").hidden=false;$("limitFlag").textContent=`Limit przekroczony o ${fmt(used-L)}. Trzeba zarejestrować działalność w CEIDG w ciągu 7 dni.`}
+    else if(pct>=.85){$("limitFlag").hidden=false;$("limitFlag").textContent=`Uwaga: wykorzystane ${Math.round(pct*100)}% kwartalnego limitu.`}}
+}
+function visitRow(v,showDate){
+  const open=openId===v.id;
+  const r=el("div",{class:"it",tabindex:"0",role:"button","aria-expanded":open?"true":"false"},
+    el("span",{class:"d"},showDate?sd(v.data):(v.godzina||"—")),
+    el("span",{class:"n"},v.klientka||"?"),
+    el("span",{class:"k"},fmt(tot(v))),
+    el("span",{class:"s"},[(v.uslugi||[]).join(" + ")||"usługa",v.napiwek?` · napiwek ${fmt(v.napiwek)}`:"",v.notatka?` · ${v.notatka}`:""].join("")," ",el("span",{class:"pill"},payName(v.platnosc))));
+  const tog=e=>{if(e.target.closest(".acts"))return;openId=open?null:v.id;delId=null;renderLists()};
+  r.addEventListener("click",tog);r.addEventListener("keydown",e=>{if(e.key==="Enter")tog(e)});
+  if(open)r.append(el("div",{class:"acts"},
+    el("button",{class:"btn sm",onclick:()=>startEdit(v)},"Edytuj"),
+    el("button",{class:"btn sm",onclick:()=>repeat(v)},"Wpisz ponownie dziś"),
+    delId===v.id?[el("button",{class:"btn sm danger",onclick:()=>del("wizyty",v,"Usunięto wizytę")},"Tak, usuń"),el("button",{class:"btn sm ghost",onclick:()=>{delId=null;renderLists()}},"Nie")]
+      :el("button",{class:"btn sm ghost danger",onclick:()=>{delId=v.id;renderLists()}},"Usuń")));
+  return r;
+}
+function del(col,item,msg){const {id,...data}=item;openId=null;delId=null;write(()=>db.collection(col).doc(id).delete(),msg,()=>write(()=>db.collection(col).doc(id).set(data),"Przywrócono"))}
+function renderLists(){
+  const today=iso(new Date());
+  const T=S.wizyty.filter(v=>v.data===today).sort((a,b)=>(a.godzina||"").localeCompare(b.godzina||""));
+  $("todayList").replaceChildren(...(T.length?T.map(v=>visitRow(v,false)):[el("div",{class:"empty"},"Zapisane dziś wizyty pojawią się tutaj.")]));
+  const ym=`${vy}-${pad(vm+1)}`;$("mTitle").textContent=`${MON[vm]} ${vy}`;
+  let V=S.wizyty.filter(v=>(v.data||"").startsWith(ym));
+  const C=S.koszty.filter(c=>(c.data||"").startsWith(ym));
+  const inc=sum(V,tot),cost=sum(C,c=>+c.kwota||0);
+  $("wSum").textContent=fmt(inc);$("wCost").textContent=fmt(cost);$("wNet").textContent=fmt(inc-cost);
+  $("payBars").replaceChildren(...PAY.map(([k,n])=>{const s=sum(V.filter(v=>v.platnosc===k),tot);return s?el("div",{class:"bar"},el("span",null,n),el("div",{class:"meter p"},el("i",{style:`width:${inc?s/inc*100:0}%`})),el("b",null,fmt(s))):null}).filter(Boolean));
+  const cnt=new Map();for(const v of V){const k=(v.klientka||"").trim();if(k)cnt.set(k,(cnt.get(k)||0)+1)}
+  const top=[...cnt].sort((a,b)=>b[1]-a[1]).slice(0,3);
+  $("topClients").textContent=top.length?"Najczęściej: "+top.map(([k,n])=>`${k} (${n})`).join(", "):"";
+  const qn=norm(q.trim());if(qn)V=V.filter(v=>norm(v.klientka).includes(qn)||norm((v.uslugi||[]).join(" ")).includes(qn));
+  V.sort((a,b)=>((b.data||"")+(b.godzina||"")).localeCompare((a.data||"")+(a.godzina||"")));
+  $("visitList").replaceChildren(...(V.length?V.map(v=>visitRow(v,true)):[el("div",{class:"empty"},qn?"Nic nie pasuje.":"Brak wizyt w tym miesiącu.")]));
+  const n=new Date(),cym=iso(n).slice(0,7);
+  const CC=S.koszty.filter(c=>(c.data||"").startsWith(cym)).sort((a,b)=>(b.data||"").localeCompare(a.data||""));
+  $("cTitle").textContent=`Koszty · ${MON[n.getMonth()]}: ${fmt(sum(CC,c=>+c.kwota||0))}`;
+  $("costList").replaceChildren(...(CC.length?CC.map(c=>{const open=openId===c.id;const r=el("div",{class:"it",tabindex:"0",role:"button"},el("span",{class:"d"},sd(c.data)),el("span",{class:"n"},c.nazwa||"?"),el("span",{class:"k"},fmt(c.kwota)),el("span",{class:"s"},c.kategoria||""));
+    r.addEventListener("click",e=>{if(e.target.closest(".acts"))return;openId=open?null:c.id;renderLists()});
+    if(open)r.append(el("div",{class:"acts"},el("button",{class:"btn sm ghost danger",onclick:()=>del("koszty",c,"Usunięto koszt")},"Usuń")));return r}):[el("div",{class:"empty"},"W tym miesiącu brak kosztów.")]));
+  $("clients").replaceChildren(...[...new Set(S.wizyty.map(v=>(v.klientka||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pl")).map(n=>el("option",{value:n})));
+}
+function renderCennik(){
+  const svcs=[...S.uslugi].sort((a,b)=>(a.kolejnosc??99)-(b.kolejnosc??99)||(a.nazwa||"").localeCompare(b.nazwa||""));
+  $("svcList").replaceChildren(...svcs.map(s=>{
+    const nm=el("input",{value:s.nazwa||"","aria-label":"Nazwa usługi"}),pr=el("input",{type:"number",inputmode:"decimal",min:"0",value:s.cena??"","aria-label":"Cena"});
+    nm.addEventListener("change",()=>{const v=nm.value.trim();if(v&&v!==s.nazwa)write(()=>db.collection("uslugi").doc(s.id).update({nazwa:v}),"Zapisano")});
+    pr.addEventListener("change",()=>write(()=>db.collection("uslugi").doc(s.id).update({cena:+pr.value||0}),"Zapisano cenę"));
+    return el("div",{class:"svc"},nm,pr,el("button",{class:"btn sm ghost danger","aria-label":"Usuń "+(s.nazwa||""),onclick:()=>del("uslugi",s,"Usunięto usługę")},"×"))}));
+  const st=settings();if(document.activeElement!==$("limitVal"))$("limitVal").value=st.limit??10813.5;$("limitOn").checked=st.limitOn!==false;
+}
+function renderAll(){renderHero();renderSvcChips();renderPay();renderCats();renderLists();renderCennik()}
+
+/* ---------- visit form ---------- */
+function resetForm(){editId=null;picked=[];pay="gotowka";$("vForm").reset();$("fDate").value=iso(new Date());$("formTitle").textContent="Nowa wizyta";$("fSave").textContent="Zapisz wizytę";$("fCancel").hidden=true;renderSvcChips();renderPay()}
+function fill(v){$("fName").value=v.klientka||"";picked=[...(v.uslugi||[])];$("fPrice").value=v.cena??"";$("fTip").value=v.napiwek||"";pay=v.platnosc||"gotowka";$("fNote").value=v.notatka||"";renderSvcChips();renderPay()}
+function startEdit(v){fill(v);editId=v.id;$("fDate").value=v.data;$("fTime").value=v.godzina||"";$("formTitle").textContent="Edytuj wizytę";$("fSave").textContent="Zapisz zmiany";$("fCancel").hidden=false;show("dzis");$("vForm").scrollIntoView({block:"start",behavior:"smooth"})}
+function repeat(v){resetForm();fill(v);$("fTip").value="";$("fNote").value="";show("dzis");$("vForm").scrollIntoView({block:"start",behavior:"smooth"})}
+$("fCancel").addEventListener("click",resetForm);
+$("vForm").addEventListener("submit",async e=>{e.preventDefault();
+  const body={klientka:$("fName").value.trim(),uslugi:picked,cena:+$("fPrice").value||0,napiwek:+$("fTip").value||0,platnosc:pay,data:$("fDate").value,godzina:$("fTime").value||"",notatka:$("fNote").value.trim(),zmieniono:new Date().toISOString()};
+  if(!body.klientka||!body.data)return;
+  const id=editId||newId(),was=editId;
+  if(await write(()=>db.collection("wizyty").doc(id).set(body),was?"Zapisano zmiany":`Zapisano: ${body.klientka}, ${fmt(body.cena+body.napiwek)}`,was?null:()=>write(()=>db.collection("wizyty").doc(id).delete(),"Cofnięto")))resetForm()});
+
+/* ---------- costs & services ---------- */
+$("cForm").addEventListener("submit",async e=>{e.preventDefault();const id=newId();
+  const body={nazwa:$("cName").value.trim(),kwota:+$("cAmt").value||0,kategoria:cat,data:$("cDate").value};
+  if(await write(()=>db.collection("koszty").doc(id).set(body),`Zapisano koszt: ${fmt(body.kwota)}`,()=>write(()=>db.collection("koszty").doc(id).delete(),"Cofnięto"))){$("cName").value="";$("cAmt").value=""}});
+$("sForm").addEventListener("submit",async e=>{e.preventDefault();const n=$("sName").value.trim();if(!n)return;
+  if(await write(()=>db.collection("uslugi").doc(newId()).set({nazwa:n,cena:+$("sPrice").value||0,kolejnosc:S.uslugi.length}),`Dodano: ${n}`)){$("sName").value="";$("sPrice").value=""}});
+const saveSet=patch=>{const {id,...cur}=settings();return write(()=>db.collection("ustawienia").doc("main").set({...cur,...patch}),"Zapisano ustawienia")};
+$("limitOn").addEventListener("change",()=>saveSet({limitOn:$("limitOn").checked}));
+$("limitVal").addEventListener("change",()=>saveSet({limit:+$("limitVal").value||10813.5}));
+$("q").addEventListener("input",()=>{q=$("q").value;renderLists()});
+$("mPrev").addEventListener("click",()=>{if(--vm<0){vm=11;vy--}openId=null;renderLists()});
+$("mNext").addEventListener("click",()=>{if(++vm>11){vm=0;vy++}openId=null;renderLists()});
+
+/* ---------- tabs ---------- */
+function show(v){document.querySelectorAll(".view").forEach(s=>{const on=s.id==="v-"+v;s.hidden=!on;if(on)s.style.display="flex"});
+  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v?"true":"false"));
+  try{localStorage.setItem("zi-tab",v)}catch(e){}window.scrollTo(0,0)}
+document.querySelector("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.v)});
+try{const t=localStorage.getItem("zi-tab");if(t&&$("v-"+t))show(t)}catch(e){}
+
+/* ---------- local storage ---------- */
+const KEY="zeszyt-ilony-v1";
+const DEF={wizyty:{},koszty:{},ustawienia:{main:{limitOn:true,limit:10813.5}},uslugi:{
+ s1:{nazwa:"Manicure hybrydowy",cena:120,kolejnosc:0},s2:{nazwa:"Przedłużanie żelem",cena:180,kolejnosc:1},
+ s3:{nazwa:"Uzupełnienie żelu",cena:150,kolejnosc:2},s4:{nazwa:"Manicure klasyczny",cena:70,kolejnosc:3},
+ s5:{nazwa:"Pedicure hybrydowy",cena:140,kolejnosc:4},s6:{nazwa:"Zdobienia",cena:20,kolejnosc:5},s7:{nazwa:"Ściągnięcie",cena:30,kolejnosc:6}}};
+let store=null,canSave=true;
+try{store=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){canSave=false}
+if(!store||typeof store!=="object")store=JSON.parse(JSON.stringify(DEF));
+for(const k of Object.keys(S))store[k]=store[k]||{};
+function sync(){for(const k of Object.keys(S))S[k]=Object.entries(store[k]).map(([id,d])=>({...d,id}));renderAll();renderBackup()}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));canSave=true}catch(e){canSave=false;status("Nie da się zapisać w tej przeglądarce!",true);throw e}sync()}
+db={collection:n=>({doc:id=>({
+  set:async d=>{store[n][id]=JSON.parse(JSON.stringify(d));persist()},
+  update:async p=>{store[n][id]={...(store[n][id]||{}),...p};persist()},
+  delete:async()=>{delete store[n][id];persist()}})})};
+function renderBackup(){
+  const last=store.meta&&store.meta.backup;
+  const days=last?Math.floor((Date.now()-new Date(last))/864e5):null;
+  $("bkInfo").textContent=last?`Ostatnia kopia: ${new Date(last).toLocaleDateString("pl-PL")}`:"Jeszcze nie zrobiłaś kopii.";
+  const need=S.wizyty.length>0&&(days===null||days>=14);
+  $("bkFlag").hidden=!need;
+  if(canSave)status(need?"Zrób kopię zapasową (Cennik → Kopia)":"Zapisane w tym telefonie",need);
+}
+$("bkSave").addEventListener("click",()=>{
+  store.meta={...(store.meta||{}),backup:new Date().toISOString()};
+  const blob=new Blob([JSON.stringify(store,null,1)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`zeszyt-ilony-kopia-${iso(new Date())}.json`;
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  try{persist()}catch(e){}toast("Kopia pobrana. Wyślij ją sobie na maila albo do chmury.")});
+$("bkFile").addEventListener("change",async()=>{
+  const f=$("bkFile").files[0];if(!f)return;
+  try{const d=JSON.parse(await f.text());if(!d||!d.wizyty||!d.uslugi)throw 0;
+    const prev=JSON.stringify(store);store=d;for(const k of Object.keys(S))store[k]=store[k]||{};persist();
+    toast(`Wczytano kopię: ${Object.keys(d.wizyty).length} wizyt`,()=>{store=JSON.parse(prev);persist()})}
+  catch(e){toast("To nie jest plik kopii z Zeszytu Ilony.")}
+  $("bkFile").value=""});
+$("bkFlag").addEventListener("click",()=>show("cennik"));
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+resetForm();$("cDate").value=iso(new Date());sync();if(!canSave)status("Ta przeglądarka nie pozwala zapisywać. Otwórz plik w Chrome lub Safari.",true);
+}
+</script>
+</body></html>
